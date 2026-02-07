@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 45 30% 98%;
+    --foreground: 150 20% 15%;
+
+    --card: 45 25% 96%;
+    --card-foreground: 150 20% 15%;
+
+    --popover: 45 30% 98%;
+    --popover-foreground: 150 20% 15%;
+
+    --primary: 142 45% 35%;
+    --primary-foreground: 45 30% 98%;
+
+    --secondary: 45 25% 92%;
+    --secondary-foreground: 150 20% 20%;
+
+    --muted: 45 20% 90%;
+    --muted-foreground: 150 10% 45%;
+
+    --accent: 35 85% 55%;
+    --accent-foreground: 45 30% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 142 20% 85%;
+    --input: 142 20% 85%;
+    --ring: 142 45% 35%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 45 25% 96%;
+    --sidebar-foreground: 150 20% 15%;
+    --sidebar-primary: 142 45% 35%;
+    --sidebar-primary-foreground: 45 30% 98%;
+    --sidebar-accent: 45 25% 92%;
+    --sidebar-accent-foreground: 150 20% 20%;
+    --sidebar-border: 142 20% 85%;
+    --sidebar-ring: 142 45% 35%;
+
+    /* Custom tokens */
+    --fresh-green: 142 50% 40%;
+    --fresh-green-light: 142 45% 92%;
+    --earth-brown: 30 25% 35%;
+    --warm-cream: 45 35% 95%;
+    --leaf-gradient: linear-gradient(135deg, hsl(142 50% 40%) 0%, hsl(120 40% 35%) 100%);
+    --hero-gradient: linear-gradient(180deg, hsl(45 30% 98%) 0%, hsl(142 30% 95%) 100%);
+    --card-shadow: 0 4px 20px -4px hsl(142 30% 30% / 0.1);
+    --card-shadow-hover: 0 12px 32px -8px hsl(142 30% 30% / 0.15);
+  }
+
+  .dark {
+    --background: 150 20% 8%;
+    --foreground: 45 30% 95%;
+
+    --card: 150 18% 12%;
+    --card-foreground: 45 30% 95%;
+
+    --popover: 150 20% 8%;
+    --popover-foreground: 45 30% 95%;
+
+    --primary: 142 45% 45%;
+    --primary-foreground: 150 20% 8%;
+
+    --secondary: 150 15% 18%;
+    --secondary-foreground: 45 30% 90%;
+
+    --muted: 150 15% 20%;
+    --muted-foreground: 45 20% 60%;
+
+    --accent: 35 85% 55%;
+    --accent-foreground: 150 20% 8%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 150 15% 25%;
+    --input: 150 15% 25%;
+    --ring: 142 45% 45%;
+
+    --sidebar-background: 150 18% 12%;
+    --sidebar-foreground: 45 30% 95%;
+    --sidebar-primary: 142 45% 45%;
+    --sidebar-primary-foreground: 150 20% 8%;
+    --sidebar-accent: 150 15% 18%;
+    --sidebar-accent-foreground: 45 30% 90%;
+    --sidebar-border: 150 15% 25%;
+    --sidebar-ring: 142 45% 45%;
+
+    --fresh-green: 142 50% 50%;
+    --fresh-green-light: 142 30% 20%;
+    --warm-cream: 45 20% 15%;
+    --hero-gradient: linear-gradient(180deg, hsl(150 20% 8%) 0%, hsl(142 20% 12%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--leaf-gradient);
+  }
+
+  .bg-hero-gradient {
+    background: var(--hero-gradient);
+  }
+
+  .shadow-card {
+    box-shadow: var(--card-shadow);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
